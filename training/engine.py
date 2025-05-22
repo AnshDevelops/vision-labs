@@ -82,6 +82,8 @@ class Trainer:
 
     def fit(self, patience: int, min_delta: float):
         best_acc = 0.0
+        best_model_path = self.log_dir / "best_model.pth"
+        last_model_path = self.log_dir / "last_model.pth"
 
         early_stopper = EarlyStopper(patience=patience, min_delta=min_delta)
 
@@ -103,6 +105,13 @@ class Trainer:
                     "model_state_dict": self.model.state_dict(),
                     "optimizer_state_dict": self.optimizer.state_dict()
                 }
-                save_path = self.log_dir / f"best_epoch{epoch + 1}.pth"
-                torch.save(checkpoint, save_path)
-                logger.info(f"Best model saved at {save_path} with accuracy: {best_acc:.4f}")
+                torch.save(checkpoint, best_model_path)
+                logger.info(f"Best model saved at {best_model_path} with accuracy: {best_acc:.4f}")
+
+        checkpoint = {
+            "epoch": epoch,
+            "model_state_dict": self.model.state_dict(),
+            "optimizer_state_dict": self.optimizer.state_dict()
+        }
+        torch.save(checkpoint, last_model_path)
+        logger.info(f"Last model saved at {last_model_path} (epoch {epoch + 1})")
