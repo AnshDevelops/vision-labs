@@ -3,7 +3,7 @@ from torch import nn
 
 
 class BasicBlock(nn.Module):
-    expansion = 1  # number of channels preserved across all convolutional layers in BasicBlock
+    expansion = 1  # Number of channels preserved across all convolutional layers in BasicBlock
 
     def __init__(self, in_channels: int, out_channels: int, stride: int = 1, projections: nn.Module = None):
         super(BasicBlock, self).__init__()
@@ -161,16 +161,16 @@ def resnet18(num_classes: int = 10, color_channels: int = 3) -> ResNet:
 
 
 def resnet34(num_classes: int = 10, color_channels: int = 3) -> ResNet:
-    return ResNet(BasicBlock, [3, 4, 6, 3], num_classes=num_classes)
+    return ResNet(BasicBlock, [3, 4, 6, 3], num_classes=num_classes, color_channels=color_channels)
 
 
 def resnet50(num_classes: int = 10, color_channels: int = 3) -> ResNet:
-    return ResNet(Bottleneck, [3, 4, 6, 3], num_classes=num_classes)
+    return ResNet(Bottleneck, [3, 4, 6, 3], num_classes=num_classes, color_channels=color_channels)
 
 
 def resnet101(num_classes: int = 10, color_channels: int = 3) -> ResNet:
-    return ResNet(Bottleneck, [3, 4, 23, 3], num_classes=num_classes)
+    return ResNet(Bottleneck, [3, 4, 23, 3], num_classes=num_classes, color_channels=color_channels)
 
 
 def resnet152(num_classes: int = 10, color_channels: int = 3) -> ResNet:
-    return ResNet(Bottleneck, [3, 8, 36, 3], num_classes=num_classes)
+    return ResNet(Bottleneck, [3, 8, 36, 3], num_classes=num_classes, color_channels=color_channels)
