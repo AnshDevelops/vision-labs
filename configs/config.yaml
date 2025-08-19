@@ -29,6 +29,8 @@ hydra:
     level: ERROR
 
 logging:
-  log_dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}/runs
-  tensorboard: true
+  base_dir: ${hydra:runtime.output_dir}
+  log_dir: ${logging.base_dir}/runs
+  ckpt_dir: ${logging.base_dir}/checkpoints
+  tb_dir: ${logging.base_dir}/tb
   use_notebook: false
