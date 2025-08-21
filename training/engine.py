@@ -12,9 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 class Trainer:
-    """
-    Minimal training loop with early stopping, LR scheduling, TensorBoard, and atomic checkpoints.
-    """
+    """Minimal training loop with early stopping, LR scheduling, TensorBoard, and atomic checkpoints."""
 
     def __init__(
             self,
