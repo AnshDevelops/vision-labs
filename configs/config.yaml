@@ -33,4 +33,5 @@ logging:
   log_dir: ${logging.base_dir}/runs
   ckpt_dir: ${logging.base_dir}/checkpoints
   tb_dir: ${logging.base_dir}/tb
+  tensorboard: true
   use_notebook: false
