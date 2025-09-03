@@ -1,5 +1,4 @@
-name: reduce_on_plateau
-
+_target_: torch.optim.lr_scheduler.ReduceLROnPlateau
 mode: min
 factor: 0.1
 patience: 3
