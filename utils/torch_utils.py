@@ -1,3 +1,4 @@
+"""Torch helpers: transforms and device utilities."""
 import random, numpy as np, torch
 
 from omegaconf import DictConfig
